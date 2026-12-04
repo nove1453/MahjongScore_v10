@@ -44,6 +44,7 @@
         .boot-error-card p { margin: 0 0 16px; color: #64748b; font-size: 14px; line-height: 1.7; }
         .boot-error-card button { width: 100%; border: 0; border-radius: 14px; background: #10b981; color: #fff; font-weight: 900; padding: 14px 16px; }
     </style>
+<script src="./video/video-generator.js"></script>
 </head>
 <body class="text-slate-900">
     <div id="root"></div>
@@ -841,6 +842,16 @@
                     {activeTab === 'stats' && (
                         <div className="p-6 space-y-6 animate-in pb-32">
                             <h2 className="text-2xl font-black italic uppercase flex items-center gap-2"><Icon name="Activity" className="text-emerald-500" />統計レポート</h2>
+                            <div className="bg-emerald-50 border border-emerald-100 p-4 rounded-[24px] space-y-2">
+  <div className="font-black text-emerald-900 text-sm">年間ダイジェスト動画</div>
+  <p className="text-xs text-emerald-800 leading-relaxed">2〜4人の対戦履歴から、月別イベント・累計点数・累計収支を動画にします。</p>
+  <button
+    onClick={() => window.ScoreLogVideo.open({ history: db.history })}
+    className="w-full py-3 bg-emerald-600 text-white rounded-xl font-black text-sm active:scale-95 transition-transform"
+  >
+    <Icon name="Video" className="w-4 h-4 inline-block mr-2" />動画を生成する
+  </button>
+</div>
                             <div className="bg-white border border-slate-100 p-4 rounded-[24px] shadow-sm">
                                 <div className="flex gap-2 items-center">
                                     <input type="date" value={statStartDate} onChange={(e) => setStatStartDate(e.target.value)} className="flex-1" />
